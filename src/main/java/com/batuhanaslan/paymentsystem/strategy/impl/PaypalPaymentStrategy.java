@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component;
 /**
  * Yeni eklenen ödeme yöntemi: PayPal
  */
-@Component("paypal")
+@Component()
 public class PaypalPaymentStrategy implements PaymentStrategy {
     @Override
-    public void pay(double amount) {
-        System.out.println("PayPal ile ödeme yapıldı. Tutar: " + amount);
+    public String pay(double amount) {
+        return "PayPal ile ödeme yapıldı. Tutar: " + amount;
     }
 }

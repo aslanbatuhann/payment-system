@@ -1,22 +1,24 @@
 package com.batuhanaslan.paymentsystem.dto;
 
+import com.batuhanaslan.paymentsystem.model.PaymentType;
+
 public class PaymentRequest {
-    private String paymentType;
+    private PaymentType paymentType;
     private double amount;
 
     public PaymentRequest() {
     }
 
-    public PaymentRequest(String paymentType, double amount) {
+    public PaymentRequest(PaymentType paymentType, double amount) {
         this.paymentType = paymentType;
         this.amount = amount;
     }
 
-    public String getPaymentType() {
+    public PaymentType getPaymentType() {
         return paymentType;
     }
 
-    public void setPaymentType(String paymentType) {
+    public void setPaymentType(PaymentType paymentType) {
         this.paymentType = paymentType;
     }
 

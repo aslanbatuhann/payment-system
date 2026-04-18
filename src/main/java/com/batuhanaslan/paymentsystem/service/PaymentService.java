@@ -1,10 +1,10 @@
 package com.batuhanaslan.paymentsystem.service;
 
 import com.batuhanaslan.paymentsystem.dto.PaymentResponse;
+import com.batuhanaslan.paymentsystem.factory.PaymentStrategyFactory;
+import com.batuhanaslan.paymentsystem.model.PaymentType;
 import com.batuhanaslan.paymentsystem.strategy.PaymentStrategy;
 import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 /**
  * Ödeme işlemini yönetir.
@@ -13,21 +13,16 @@ import java.util.Map;
 @Service
 public class PaymentService {
 
-    private final Map<String, PaymentStrategy> paymentStrategies;
+    private final PaymentStrategyFactory paymentStrategyFactory;
 
-    public PaymentService(Map<String, PaymentStrategy> paymentStrategies) {
-        this.paymentStrategies = paymentStrategies;
+    public PaymentService(PaymentStrategyFactory paymentStrategyFactory) {
+        this.paymentStrategyFactory = paymentStrategyFactory;
     }
 
-    public PaymentResponse processPayment(String paymentType, double amount) {
-        PaymentStrategy paymentStrategy = paymentStrategies.get(paymentType);
+    public PaymentResponse processPayment(PaymentType paymentType, double amount) {
+        PaymentStrategy paymentStrategy = paymentStrategyFactory.getPaymentStrategy(paymentType);
+        String resultMessage = paymentStrategy.pay(amount);
 
-        paymentStrategy.pay(amount);
-
-        return new PaymentResponse(
-                "Ödeme başarıyla tamamlandı",
-                paymentType,
-                amount
-        );
+        return new PaymentResponse(resultMessage);
     }
 }

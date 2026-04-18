@@ -6,6 +6,6 @@ package com.batuhanaslan.paymentsystem.strategy;
  */
 public interface PaymentStrategy {
 
-    void pay(double amount);
+    String pay(double amount);
 
 }

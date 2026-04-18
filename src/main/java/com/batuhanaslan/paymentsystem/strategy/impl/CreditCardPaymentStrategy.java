@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component;
 /**
  * Mevcut ödeme yöntemi: Kredi Kartı
  */
-@Component("creditCard")
+@Component()
 public class CreditCardPaymentStrategy implements PaymentStrategy {
     @Override
-    public void pay(double amount) {
-        System.out.println("Kredi kartı ile ödeme yapıldı. Tutar: " + amount);
+    public String pay(double amount) {
+        return "Kredi kartı ile ödeme yapıldı. Tutar: " + amount;
     }
 }
