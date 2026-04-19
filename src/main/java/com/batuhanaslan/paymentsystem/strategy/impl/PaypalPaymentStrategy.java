@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 /**
  * Yeni eklenen ödeme yöntemi: PayPal
  */
-@Component()
+@Component("PAYPAL")
 public class PaypalPaymentStrategy implements PaymentStrategy {
     @Override
     public String pay(double amount) {
